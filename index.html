@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atul Upadhyay — DevOps &amp; Cloud Engineer</title>
+<meta name="description" content="Atul Upadhyay — DevOps Engineer (Fresher). AWS, Kubernetes, Docker, Terraform, Jenkins, GitOps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0D1117;
+    --bg-alt:#0A0D12;
+    --surface:#161B22;
+    --surface-2:#1C2229;
+    --border:#30363D;
+    --border-soft:#21262D;
+    --text:#E6EDF3;
+    --text-muted:#8B949E;
+    --text-dim:#5B6673;
+    --amber:#FFA657;
+    --amber-dim:#8A5A2C;
+    --green:#56D364;
+    --blue:#58A6FF;
+    --red:#F85149;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber);color:#0D1117;}
+
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* Background grid texture */
+  .bg-grid{
+    position:fixed;inset:0;z-index:-1;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,17,23,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1080px;margin:0 auto;
+  }
+  .logo{
+    font-family:var(--mono);font-weight:700;font-size:15px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .navlinks{display:flex;gap:4px;font-family:var(--mono);font-size:13px;}
+  .navlinks a{
+    color:var(--text-muted);padding:8px 14px;border-radius:6px;
+    transition:all .15s ease;
+  }
+  .navlinks a:hover{color:var(--amber);background:var(--surface);}
+  .navlinks a::before{content:'$ ';color:var(--text-dim);}
+  .menu-btn{display:none;background:none;border:1px solid var(--border);color:var(--text);
+    padding:8px 10px;border-radius:6px;font-family:var(--mono);cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:80px 0 60px;}
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
+
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;color:var(--green);
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(86,211,100,0.08);border:1px solid rgba(86,211,100,0.25);
+    padding:6px 12px;border-radius:20px;margin-bottom:24px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s ease-in-out infinite;}
+
+  h1{
+    font-family:var(--mono);font-weight:800;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.08;letter-spacing:-0.02em;
+    margin-bottom:18px;
+  }
+  h1 .accent{color:var(--amber);}
+
+  .role-line{
+    font-family:var(--mono);font-size:16px;color:var(--text-muted);
+    margin-bottom:22px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 0;
+  }
+  .role-line .sep{color:var(--text-dim);margin:0 10px;}
+
+  .hero-desc{color:var(--text-muted);font-size:16px;max-width:52ch;margin-bottom:32px;}
+  .hero-desc strong{color:var(--text);font-weight:600;}
+
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px;}
+  .btn{
+    font-family:var(--mono);font-size:13px;font-weight:500;
+    padding:12px 20px;border-radius:6px;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all .15s ease;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--amber);color:#1A1000;}
+  .btn-primary:hover{background:#ffb877;transform:translateY(-1px);}
+  .btn-outline{border-color:var(--border);color:var(--text);}
+  .btn-outline:hover{border-color:var(--amber);color:var(--amber);}
+
+  .stack-tags{display:flex;flex-wrap:wrap;gap:8px;}
+  .tag{
+    font-family:var(--mono);font-size:11px;color:var(--text-muted);
+    border:1px solid var(--border-soft);background:var(--surface);
+    padding:5px 10px;border-radius:5px;
+  }
+
+  /* Terminal card */
+  .terminal{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:10px;overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-head{
+    display:flex;align-items:center;gap:8px;
+    padding:12px 16px;background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .term-dot{width:11px;height:11px;border-radius:50%;}
+  .term-head .t-title{
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);
+    margin-left:auto;margin-right:auto;
+  }
+  .term-photo{position:relative;}
+  .term-photo img{display:block;width:100%;height:340px;object-fit:cover;object-position:center 15%;filter:grayscale(15%) contrast(1.05);}
+  .term-photo .overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg, transparent 55%, rgba(13,17,23,0.95) 100%);
+  }
+  .term-caption{
+    position:absolute;bottom:0;left:0;right:0;padding:16px;
+    font-family:var(--mono);font-size:12px;color:var(--green);
+  }
+  .term-caption .lbl{color:var(--text-dim);}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:70px 0;border-top:1px solid var(--border-soft);}
+  .sec-head{margin-bottom:40px;}
+  .sec-tag{
+    font-family:var(--mono);font-size:12px;color:var(--amber);
+    display:block;margin-bottom:10px;
+  }
+  .sec-tag::before{content:'// ';color:var(--text-dim);}
+  .sec-title{font-family:var(--mono);font-weight:700;font-size:clamp(24px,3vw,32px);letter-spacing:-0.01em;}
+  .sec-sub{color:var(--text-muted);margin-top:10px;max-width:60ch;}
+
+  /* ---------- SKILLS (service health dashboard) ---------- */
+  .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .skill-card{
+    background:var(--surface);border:1px solid var(--border-soft);
+    border-radius:10px;padding:20px 22px;
+  }
+  .skill-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .skill-name{font-family:var(--mono);font-weight:700;font-size:14px;}
+  .status-badge{
+    font-family:var(--mono);font-size:10px;color:var(--green);
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(86,211,100,0.08);border:1px solid rgba(86,211,100,0.25);
+    padding:3px 9px;border-radius:20px;
+  }
+  .status-badge .d{width:5px;height:5px;border-radius:50%;background:var(--green);}
+  .skill-items{display:flex;flex-wrap:wrap;gap:7px;}
+  .skill-items span{
+    font-size:12.5px;color:var(--text-muted);
+    background:var(--surface-2);border:1px solid var(--border-soft);
+    padding:5px 10px;border-radius:5px;
+  }
+
+  /* ---------- PROJECTS (pipeline cards) ---------- */
+  .projects-list{display:flex;flex-direction:column;gap:18px;}
+  .project-card{
+    background:var(--surface);border:1px solid var(--border-soft);
+    border-radius:10px;padding:26px 28px;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .project-card:hover{border-color:var(--amber-dim);transform:translateY(-2px);}
+
+  .pipeline{display:flex;align-items:center;margin-bottom:18px;overflow-x:auto;}
+  .pipeline .stage{
+    display:flex;align-items:center;gap:8px;flex-shrink:0;
+  }
+  .pipeline .node{
+    width:9px;height:9px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 6px rgba(86,211,100,0.6);
+  }
+  .pipeline .label{font-family:var(--mono);font-size:10.5px;color:var(--text-dim);white-space:nowrap;text-transform:uppercase;letter-spacing:.04em;}
+  .pipeline .line{width:26px;height:1px;background:var(--border);margin:0 6px;flex-shrink:0;}
+
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:10px;}
+  .project-title{font-family:var(--mono);font-weight:700;font-size:18px;}
+  .repo-link{
+    font-family:var(--mono);font-size:12px;color:var(--blue);
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);
+    padding:6px 12px;border-radius:6px;transition:all .15s ease;flex-shrink:0;
+  }
+  .repo-link:hover{border-color:var(--blue);background:rgba(88,166,255,0.08);}
+
+  .project-desc{color:var(--text-muted);font-size:14.5px;margin-bottom:16px;}
+  .project-desc li{margin-bottom:6px;list-style:none;padding-left:18px;position:relative;}
+  .project-desc li::before{content:'▸';position:absolute;left:0;color:var(--amber);}
+
+  .tech-row{display:flex;flex-wrap:wrap;gap:7px;}
+  .tech-row span{
+    font-family:var(--mono);font-size:11px;color:var(--text-dim);
+    background:var(--surface-2);border:1px solid var(--border-soft);
+    padding:4px 9px;border-radius:4px;
+  }
+
+  /* ---------- ABOUT / TIMELINE ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+  .about-text p{color:var(--text-muted);margin-bottom:16px;font-size:15.5px;}
+  .about-text strong{color:var(--text);}
+  .about-img{border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+  .about-img img{width:100%;display:block;object-fit:cover;height:100%;filter:contrast(1.05);}
+
+  .stat-row{display:flex;gap:28px;margin-top:28px;flex-wrap:wrap;}
+  .stat{font-family:var(--mono);}
+  .stat .num{font-size:26px;font-weight:800;color:var(--amber);}
+  .stat .lbl{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-term{
+    background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;
+  }
+  .contact-body{padding:28px 30px;font-family:var(--mono);font-size:14px;}
+  .cline{margin-bottom:10px;color:var(--text-muted);}
+  .cline .prompt{color:var(--green);}
+  .cline .key{color:var(--blue);}
+  .cline a{color:var(--amber);border-bottom:1px dashed var(--amber-dim);}
+  .cline a:hover{border-bottom-style:solid;}
+  .cursor-blink{display:inline-block;width:8px;height:15px;background:var(--amber);margin-left:4px;animation:blink 1s step-end infinite;vertical-align:middle;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .contact-ctas{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;}
+
+  footer{
+    border-top:1px solid var(--border-soft);padding:28px 0;
+    font-family:var(--mono);font-size:12px;color:var(--text-dim);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;}
+    .about-grid{grid-template-columns:1fr;}
+    .about-img{order:-1;height:260px;}
+    .skills-grid{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    .menu-btn{display:block;}
+  }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<header>
+  <nav>
+    <div class="logo"><span class="dot"></span> atul@devops:~</div>
+    <div class="navlinks">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#contact">contact</a>
+    </div>
+    <a href="assets/resume.pdf" target="_blank" class="btn btn-outline" style="padding:8px 14px;">resume.pdf</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" style="border-top:none;padding-top:60px;">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> OPEN TO OPPORTUNITIES · MUMBAI / REMOTE</div>
+        <h1>Atul Upadhyay<br>builds <span class="accent">infrastructure</span><br>that ships itself.</h1>
+        <div class="role-line">
+          <span>DevOps Engineer</span><span class="sep">/</span>
+          <span>Cloud &amp; Kubernetes</span><span class="sep">/</span>
+          <span>GitOps</span>
+        </div>
+        <p class="hero-desc">
+          Fresher DevOps engineer from Mumbai who spent 9 months building production-style
+          pipelines end to end — <strong>EKS, ArgoCD, Terraform, Jenkins, Prometheus</strong> —
+          instead of just watching tutorials. Every project below runs, breaks, and gets fixed
+          for real.
+        </p>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">View Projects →</a>
+          <a href="mailto:upadhyayatul635@gmail.com" class="btn btn-outline">Get in Touch</a>
+        </div>
+        <div class="stack-tags">
+          <span class="tag">AWS</span><span class="tag">Kubernetes</span><span class="tag">Docker</span>
+          <span class="tag">Terraform</span><span class="tag">Jenkins</span><span class="tag">ArgoCD</span>
+          <span class="tag">Prometheus</span><span class="tag">Ansible</span>
+        </div>
+      </div>
+
+      <div class="terminal">
+        <div class="term-head">
+          <span class="term-dot" style="background:#F85149;"></span>
+          <span class="term-dot" style="background:#FFA657;"></span>
+          <span class="term-dot" style="background:#56D364;"></span>
+          <span class="t-title">profile.jpeg</span>
+        </div>
+        <div class="term-photo">
+          <img src="assets/images/hero.jpeg" alt="Atul Upadhyay">
+          <div class="overlay"></div>
+          <div class="term-caption"><span class="lbl">status:</span> ready for deployment</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-text">
+          <span class="sec-tag">about</span>
+          <h2 class="sec-title" style="margin-bottom:20px;">From zero to shipping pipelines</h2>
+          <p>I graduated in <strong>Computer Science (IoT &amp; Cyber Security)</strong> from
+          Lokmanya Tilak College of Engineering, Navi Mumbai, and instead of jumping straight
+          into job applications, I designed a full-time, self-paced program to actually
+          learn DevOps by building — not by watching.</p>
+          <p>Linux and Git came first, then CI/CD with Jenkins and GitHub Actions,
+          containers with Docker, infrastructure as code with Terraform, and finally
+          Kubernetes on <strong>Amazon EKS</strong> with Helm, ArgoCD, and a full GitOps
+          workflow. Monitoring came next — Prometheus, Grafana, Loki — followed by
+          Ansible automation and security hardening with RBAC, KMS, and Trivy.</p>
+          <p>Every repo on this page is something I broke, debugged, and fixed myself —
+          stuck CloudFormation stacks, misconfigured ServiceMonitors, webhook failures — the
+          kind of troubleshooting a real ops role actually looks like.</p>
+          <div class="stat-row">
+            <div class="stat"><div class="num">7+</div><div class="lbl">Projects Shipped</div></div>
+            <div class="stat"><div class="num">9</div><div class="lbl">Months Building</div></div>
+            <div class="stat"><div class="num">8.09</div><div class="lbl">CGPA / 10</div></div>
+          </div>
+        </div>
+        <div class="about-img">
+          <img src="assets/images/dashboard.jpeg" alt="Atul reviewing a Grafana Kubernetes dashboard">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">system status</span>
+        <h2 class="sec-title">Skills, all services healthy</h2>
+        <p class="sec-sub">Grouped the way I actually use them — as a stack, not a keyword list.</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-head"><span class="skill-name">Cloud &amp; Infrastructure</span><span class="status-badge"><span class="d"></span>healthy</span></div>
+          <div class="skill-items">
+            <span>AWS EC2</span><span>VPC</span><span>IAM</span><span>S3</span>
+            <span>EKS</span><span>Secrets Manager</span><span>CloudTrail</span>
+            <span>Terraform</span><span>Ansible</span><span>Ansible Vault</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="skill-name">Containers &amp; Orchestration</span><span class="status-badge"><span class="d"></span>healthy</span></div>
+          <div class="skill-items">
+            <span>Docker</span><span>Docker Compose</span><span>Kubernetes</span><span>Helm</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="skill-name">CI/CD &amp; Version Control</span><span class="status-badge"><span class="d"></span>healthy</span></div>
+          <div class="skill-items">
+            <span>GitHub Actions</span><span>Jenkins</span><span>ArgoCD</span><span>GitOps</span><span>Git</span><span>GitHub</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-head"><span class="skill-name">Monitoring, Security &amp; Scripting</span><span class="status-badge"><span class="d"></span>healthy</span></div>
+          <div class="skill-items">
+            <span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Alertmanager</span>
+            <span>Trivy</span><span>RBAC</span><span>KMS</span><span>Bash</span><span>Node.js</span><span>YAML</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">deployments</span>
+        <h2 class="sec-title">Projects that actually run</h2>
+        <p class="sec-sub">Each one shipped end-to-end — code, pipeline, and infrastructure.</p>
+      </div>
+
+      <div class="projects-list">
+
+        <div class="project-card">
+          <div class="pipeline">
+            <div class="stage"><span class="node"></span><span class="label">Push</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Build</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Sync (ArgoCD)</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Deploy · EKS</span></div>
+          </div>
+          <div class="project-top">
+            <span class="project-title">EKS ArgoCD GitOps Capstone Pipeline</span>
+            <a class="repo-link" href="https://github.com/atulupadhyay2004/eks-argocd-capstone" target="_blank">↗ github/eks-argocd-capstone</a>
+          </div>
+          <ul class="project-desc">
+            <li>End-to-end GitOps pipeline on Amazon EKS with ArgoCD auto-sync, Helm charts, and sync waves for ordered deployment — triggered automatically on every push via GitHub Actions.</li>
+            <li>PostSync smoke tests for automated pre-release validation; rollback verified via ArgoCD UI, ArgoCD CLI, and Git revert.</li>
+          </ul>
+          <div class="tech-row"><span>GitHub Actions</span><span>Terraform</span><span>Amazon EKS</span><span>ArgoCD</span><span>Helm</span><span>Docker</span><span>Node.js</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="pipeline">
+            <div class="stage"><span class="node"></span><span class="label">IRSA Auth</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">RBAC</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Trivy Scan</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">CloudTrail Audit</span></div>
+          </div>
+          <div class="project-top">
+            <span class="project-title">Secure Kubernetes Workload</span>
+            <a class="repo-link" href="https://github.com/atulupadhyay2004/secure-k8s-workload" target="_blank">↗ github/secure-k8s-workload</a>
+          </div>
+          <ul class="project-desc">
+            <li>IRSA for pod-level AWS Secrets Manager access with zero hardcoded credentials, plus least-privilege RBAC restricting service accounts from deleting pods or reading secrets.</li>
+            <li>KMS encryption at rest for K8s Secrets, CloudTrail audit logging for all API calls, and Trivy scans across images and manifests to catch CVEs pre-deployment.</li>
+          </ul>
+          <div class="tech-row"><span>AWS Secrets Manager</span><span>IRSA</span><span>RBAC</span><span>KMS</span><span>Trivy</span><span>CloudTrail</span><span>EKS</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="pipeline">
+            <div class="stage"><span class="node"></span><span class="label">Checkout</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Lint · Test</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Build · Push</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Deploy</span></div>
+          </div>
+          <div class="project-top">
+            <span class="project-title">Jenkins CI/CD Pipeline</span>
+            <a class="repo-link" href="https://github.com/atulupadhyay2004/jenkins" target="_blank">↗ github/jenkins</a>
+          </div>
+          <ul class="project-desc">
+            <li>7-stage declarative pipeline (Checkout → Install → Lint → Test → Build → Push → Deploy) with GitHub webhook integration for fully automated triggering on every push.</li>
+            <li>Automated Docker builds and secure push to Docker Hub via Jenkins credentials, plus post-deployment health checks and smoke tests to catch failed releases pre-launch.</li>
+          </ul>
+          <div class="tech-row"><span>Jenkins</span><span>Docker</span><span>GitHub Actions</span><span>Node.js</span><span>Bash</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="pipeline">
+            <div class="stage"><span class="node"></span><span class="label">Instrument</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Scrape</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Dashboard</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Alert</span></div>
+          </div>
+          <div class="project-top">
+            <span class="project-title">Node.js Custom Monitoring Stack</span>
+            <a class="repo-link" href="https://github.com/atulupadhyay2004/k8s_Monitoring-with-Prometheus-Grafana" target="_blank">↗ github/k8s-monitoring</a>
+          </div>
+          <ul class="project-desc">
+            <li>Instrumented a Node.js app with 5 custom Prometheus metrics and built a 6-panel Grafana dashboard tracking request rate, error rate, and response time in real time.</li>
+            <li>Authored 5 alert rules for high error rate, downtime, and memory spikes; diagnosed and resolved a ServiceMonitor discovery issue on EKS via explicit CRD configuration.</li>
+          </ul>
+          <div class="tech-row"><span>Prometheus</span><span>Grafana</span><span>Loki</span><span>Node.js</span><span>Kubernetes</span><span>Amazon EKS</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="pipeline">
+            <div class="stage"><span class="node"></span><span class="label">Plan</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Apply</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">State Lock</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Destroy</span></div>
+          </div>
+          <div class="project-top">
+            <span class="project-title">Terraform AWS Infrastructure</span>
+            <a class="repo-link" href="https://github.com/atulupadhyay2004/terraform" target="_blank">↗ github/terraform</a>
+          </div>
+          <ul class="project-desc">
+            <li>Deployed complete AWS infrastructure (VPC, subnets, security groups, EC2, IAM) as code, with least-privilege IAM policies and an S3 remote backend using DynamoDB state locking.</li>
+            <li>Automated infrastructure teardown to eliminate orphaned resources and control cloud costs.</li>
+          </ul>
+          <div class="tech-row"><span>Terraform</span><span>AWS EC2</span><span>VPC</span><span>IAM</span><span>S3</span><span>Security Groups</span></div>
+        </div>
+
+        <div class="project-card">
+          <div class="pipeline">
+            <div class="stage"><span class="node"></span><span class="label">Inventory</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Vault Decrypt</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Roles</span></div><div class="line"></div>
+            <div class="stage"><span class="node"></span><span class="label">Idempotent Run</span></div>
+          </div>
+          <div class="project-top">
+            <span class="project-title">Ansible 3-Tier Application Stack</span>
+            <a class="repo-link" href="https://github.com/atulupadhyay2004/ansible-3tier" target="_blank">↗ github/ansible-3tier</a>
+          </div>
+          <ul class="project-desc">
+            <li>Automated deployment of a 3-tier app (Nginx, Node.js, PostgreSQL) across separate EC2 instances using reusable Ansible roles and dynamic AWS inventory for tag-based host discovery.</li>
+            <li>Ansible Vault for encrypted secret management with zero plaintext passwords; full idempotency, with zero changes reported on repeat playbook runs.</li>
+          </ul>
+          <div class="tech-row"><span>Ansible</span><span>Nginx</span><span>Node.js</span><span>PostgreSQL</span><span>AWS EC2</span><span>Ansible Vault</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">connect</span>
+        <h2 class="sec-title">Let's ship something together</h2>
+        <p class="sec-sub">Open to fresher DevOps &amp; Cloud roles — Mumbai based, remote-friendly.</p>
+      </div>
+
+      <div class="contact-term">
+        <div class="term-head">
+          <span class="term-dot" style="background:#F85149;"></span>
+          <span class="term-dot" style="background:#FFA657;"></span>
+          <span class="term-dot" style="background:#56D364;"></span>
+          <span class="t-title">contact.sh</span>
+        </div>
+        <div class="contact-body">
+          <div class="cline"><span class="prompt">$</span> whoami</div>
+          <div class="cline" style="color:var(--text);margin-left:16px;">Atul Upadhyay — DevOps Engineer (Fresher), Mumbai</div>
+          <div class="cline"><span class="prompt">$</span> cat contact.yaml</div>
+          <div class="cline" style="margin-left:16px;"><span class="key">email:</span> <a href="mailto:upadhyayatul635@gmail.com">upadhyayatul635@gmail.com</a></div>
+          <div class="cline" style="margin-left:16px;"><span class="key">phone:</span> +91-9324501843</div>
+          <div class="cline" style="margin-left:16px;"><span class="key">linkedin:</span> <a href="http://linkedin.com/in/atul-upadhyay-847796309" target="_blank">/in/atul-upadhyay-847796309</a></div>
+          <div class="cline" style="margin-left:16px;"><span class="key">github:</span> <a href="https://github.com/atulupadhyay2004" target="_blank">atulupadhyay2004</a></div>
+          <div class="cline" style="margin-left:16px;"><span class="key">dockerhub:</span> <a href="https://hub.docker.com/u/atulupadhyay002" target="_blank">atulupadhyay002</a></div>
+          <div class="cline"><span class="prompt">$</span> <span class="cursor-blink"></span></div>
+        </div>
+      </div>
+
+      <div class="contact-ctas">
+        <a href="mailto:upadhyayatul635@gmail.com" class="btn btn-primary">Send Email →</a>
+        <a href="http://linkedin.com/in/atul-upadhyay-847796309" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="assets/resume.pdf" target="_blank" class="btn btn-outline">Download Resume</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;width:100%;flex-wrap:wrap;gap:10px;">
+    <span>© 2026 Atul Upadhyay</span>
+    <span>Built with HTML, CSS &amp; too much coffee</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.navlinks a, .cta-row a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const id=a.getAttribute('href');
+      if(id.startsWith('#')){
+        e.preventDefault();
+        document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+      }
+    });
+  });
+</script>
+</body>
+</html>
